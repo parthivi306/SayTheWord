@@ -304,6 +304,15 @@ function generateDraft(cmd, tone) {
   return template.replace(/\{first_name\}/gi, person.firstName);
 }
 
+function getEffectiveEndpoint(model, apiKey) {
+  const savedModel = localStorage.getItem("ai_model") || "gemini-2.5-flash";
+  const customUrl = (localStorage.getItem("custom_ai_endpoint") || "").trim();
+  if (savedModel === "custom" && customUrl && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1))/.test(customUrl)) {
+    return customUrl;
+  }
+  return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+}
+
 async function draftWithGemini(apiKey, cmd, tone) {
   const model = getEffectiveModel();
   const template =
@@ -311,7 +320,7 @@ async function draftWithGemini(apiKey, cmd, tone) {
   const person = extractTargetPerson(cmd);
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      getEffectiveEndpoint(model, apiKey),
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -949,10 +958,10 @@ async function askGeminiBrain(apiKey, question) {
         "Answer ANY question the user asks, whether about SayTheWord, tech, general knowledge, or casual conversation, warmly, clearly, and concisely in 1-3 spoken sentences. " +
         "Never tell the user 'you can ask me X' unless they ask what you can do. " +
         "Current page context: " + pageContent + "\n" +
-        "Respond ONLY with valid JSON: {\"reply\": \"your spoken answer\", \"action\": \"none|home|features|workflows|simulator|privacy|settings|contact\"}.";
+        "Respond ONLY with valid JSON: {\"reply\": \"your spoken answer\", \"action\": \"none|home|features|workflows|simulator|privacy|faq|settings|contact\"}.";
 
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        getEffectiveEndpoint(model, apiKey),
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
