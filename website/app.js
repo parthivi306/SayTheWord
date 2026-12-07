@@ -7,7 +7,7 @@ const autoPilotToggle = document.getElementById("autoPilotToggle");
 const micBtn = document.getElementById("micBtn");
 
 const DEFAULT_OUTREACH_TEMPLATE =
-  "Hi {first_name}, I’m Parthivi, Influencer & Creator Partnerships Associate at RiseUpp.com, an IIT & IIM alumni-founded EdTech platform. We’re expanding our network of 250+ Creator Partners and exploring exciting collaborations with content creators. Would be delighted to connect!!";
+  "Hi {first_name}, I came across your recent work and would love to connect and exchange ideas!";
 
 if (outreachTemplateInput) {
   outreachTemplateInput.value =
@@ -17,6 +17,28 @@ if (outreachTemplateInput) {
   });
 }
 
+document.querySelectorAll(".template-preset").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!outreachTemplateInput) return;
+    outreachTemplateInput.value = btn.dataset.tpl;
+    localStorage.setItem("outreach_template", outreachTemplateInput.value);
+  });
+});
+
+const demoModePill = document.getElementById("demoModePill");
+function refreshDemoModePill() {
+  if (!demoModePill) return;
+  const hasKey = !!(localStorage.getItem("gemini_api_key") || "").trim();
+  if (hasKey) {
+    demoModePill.textContent = `Mode: Live Gemini Connected (${getEffectiveModel()})`;
+    demoModePill.classList.add("live");
+  } else {
+    demoModePill.textContent = "Mode: Interactive Simulation (Add API Key below for Live Gemini)";
+    demoModePill.classList.remove("live");
+  }
+}
+refreshDemoModePill();
+
 if (targetAppSelect) {
   targetAppSelect.value = localStorage.getItem("connected_app") || "linkedin";
   if (customAppInput) {
@@ -24,6 +46,7 @@ if (targetAppSelect) {
     customAppInput.classList.toggle("hidden", targetAppSelect.value !== "custom");
     customAppInput.addEventListener("input", () => {
       localStorage.setItem("custom_app_name", customAppInput.value.trim());
+      updatePhoneMockupForCommand(commandInput?.value || "");
     });
   }
   targetAppSelect.addEventListener("change", () => {
@@ -52,6 +75,41 @@ const mockNoteText = document.getElementById("mockNoteText");
 const mockSendBtn = document.getElementById("mockSendBtn");
 const phoneStatus = document.getElementById("phoneStatus");
 
+const ephemeralToast = document.getElementById("ephemeralToast");
+const ephemeralCountdown = document.getElementById("ephemeralCountdown");
+const wipeNowBtn = document.getElementById("wipeNowBtn");
+let purgeTimerId = null;
+
+function startEphemeralCountdown() {
+  if (!ephemeralToast || !ephemeralCountdown) return;
+  clearInterval(purgeTimerId);
+  let remainingSec = 24 * 60 * 60 - 1;
+  ephemeralToast.classList.remove("hidden");
+
+  const render = () => {
+    const h = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
+    const m = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
+    const s = String(remainingSec % 60).padStart(2, "0");
+    ephemeralCountdown.textContent = `Sent! Auto-purging in ${h}:${m}:${s}`;
+  };
+  render();
+  purgeTimerId = setInterval(() => {
+    if (remainingSec > 0) remainingSec -= 1;
+    render();
+  }, 1000);
+}
+
+if (wipeNowBtn) {
+  wipeNowBtn.addEventListener("click", () => {
+    clearInterval(purgeTimerId);
+    ephemeralToast?.classList.add("hidden");
+    mockNoteBox?.classList.add("hidden");
+    if (mockNoteText) mockNoteText.textContent = "";
+    if (draftBox) draftBox.value = "";
+    if (phoneStatus) phoneStatus.textContent = "Wiped cleanly! Zero session trace remains.";
+  });
+}
+
 let cancelled = false;
 
 // Pre-fill simulator from URL query (?cmd=...)
@@ -71,6 +129,7 @@ document.querySelectorAll(".chip").forEach((chip) => {
 });
 
 if (micBtn && commandInput) {
+  const micSvgHtml = micBtn.innerHTML;
   micBtn.addEventListener("click", () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
@@ -80,13 +139,13 @@ if (micBtn && commandInput) {
     const recognition = new SpeechRecognition();
     recognition.lang = "en-US";
     recognition.interimResults = false;
-    micBtn.textContent = "⏳";
+    micBtn.textContent = "...";
     recognition.onresult = (event) => {
       commandInput.value = event.results[0][0].transcript;
-      micBtn.textContent = "🎤";
+      micBtn.innerHTML = micSvgHtml;
     };
     recognition.onerror = () => {
-      micBtn.textContent = "🎤";
+      micBtn.innerHTML = micSvgHtml;
     };
     recognition.start();
   });
@@ -163,7 +222,8 @@ if (confirmRunBtn) {
     if (cancelled) return;
 
     floatingHud.classList.add("hidden");
-    phoneStatus.textContent = "Sent! Ephemeral data auto-purges in 24h.";
+    phoneStatus.textContent = "Action completed";
+    startEphemeralCountdown();
   });
 }
 
@@ -189,10 +249,10 @@ function updatePhoneMockupForCommand(cmd) {
   if (isCustomApp) {
     const appName = (customAppInput?.value || "Custom App").trim();
     const person = extractTargetPerson(cmd);
-    mockAppHeader.textContent = `${appName} • Connected`;
+    mockAppHeader.textContent = `${appName} • Direct Message`;
     mockAvatar.textContent = person.firstName.slice(0, 2).toUpperCase();
     mockName.textContent = person.fullName;
-    mockRole.textContent = `Active in ${appName}`;
+    mockRole.textContent = `Custom Intent in ${appName}`;
     mockConnectBtn.textContent = "Connect";
     mockSendBtn.textContent = `Send via ${appName}`;
   } else if (isWhatsapp) {
@@ -300,19 +360,21 @@ const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const navLinksContainer = document.getElementById("navLinks");
 if (mobileMenuBtn && navLinksContainer) {
   mobileMenuBtn.addEventListener("click", () => {
-    navLinksContainer.classList.toggle("open");
+    const isOpen = navLinksContainer.classList.toggle("open");
+    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
   });
 }
 
 // --- Sticky Nav Smooth Anchor Links & Scroll-Spy ---
 const navLinks = document.querySelectorAll(".nav-link");
-const trackedSections = ["home", "features", "workflows", "simulator", "privacy-section", "faq-section", "settings-section", "contact"]
+const trackedSections = ["home", "features", "workflows", "simulator", "privacy-section", "faq-section", "settings-section", "problem-solution", "contact"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
 navLinks.forEach((link) => {
   link.addEventListener("click", (e) => {
     navLinksContainer?.classList.remove("open");
+    mobileMenuBtn?.setAttribute("aria-expanded", "false");
     const targetId = link.getAttribute("data-section");
     if (!targetId) return;
     e.preventDefault();
@@ -782,6 +844,13 @@ const customToneInput = document.getElementById("customToneInput");
 const saveBanner = document.getElementById("saveBanner");
 const saveSettingsBtn = document.getElementById("saveSettingsBtn");
 const clearKeyBtn = document.getElementById("clearKeyBtn");
+const toggleKeyVisibility = document.getElementById("toggleKeyVisibility");
+
+if (toggleKeyVisibility && keyInput) {
+  toggleKeyVisibility.addEventListener("click", () => {
+    keyInput.type = keyInput.type === "password" ? "text" : "password";
+  });
+}
 
 function getEffectiveModel() {
   const saved = localStorage.getItem("ai_model") || "gemini-2.5-flash";
@@ -831,6 +900,7 @@ if (keyInput && modelSel && toneSel) {
       saveBanner.textContent = "Settings saved! Your live AI brain is ready.";
       saveBanner.classList.remove("hidden");
     }
+    refreshDemoModePill();
   });
 
   clearKeyBtn?.addEventListener("click", () => {
@@ -840,6 +910,7 @@ if (keyInput && modelSel && toneSel) {
       saveBanner.textContent = "API key cleared.";
       saveBanner.classList.remove("hidden");
     }
+    refreshDemoModePill();
   });
 }
 
