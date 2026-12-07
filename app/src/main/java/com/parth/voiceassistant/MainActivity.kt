@@ -63,6 +63,9 @@ fun VoiceAssistantApp() {
     var outreachTemplate by remember {
         mutableStateOf(prefs.getString("outreach_template", defaultTemplate) ?: defaultTemplate)
     }
+    var targetAppPackage by remember {
+        mutableStateOf(prefs.getString("target_app_package", "com.linkedin.android") ?: "com.linkedin.android")
+    }
 
     var commandText by remember { mutableStateOf("") }
     var statusText by remember { mutableStateOf("Ready") }
@@ -189,7 +192,7 @@ fun VoiceAssistantApp() {
                             val screenCtx = svc?.captureScreenText()
                             val detectedFirstName = svc?.extractFirstNameFromScreen()
                             val screenshotBase64 = svc?.captureScreenshotBase64()
-                            val prompt = "[Tone: $selectedTone]\n[Outreach Template: $outreachTemplate]\n[Detected First Name: ${detectedFirstName ?: "unknown"}]\nCommand: $commandText"
+                            val prompt = "[Target App Package: $targetAppPackage]\n[Tone: $selectedTone]\n[Outreach Template: $outreachTemplate]\n[Detected First Name: ${detectedFirstName ?: "unknown"}]\nCommand: $commandText"
                             val result = GeminiClient(apiKey.trim(), selectedModel).planAction(
                                 userCommand = prompt,
                                 screenContext = screenCtx,
@@ -491,6 +494,44 @@ fun VoiceAssistantApp() {
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
+                Text("Connected App: $targetAppPackage", style = MaterialTheme.typography.labelLarge)
+                val presetApps = listOf(
+                    "LinkedIn" to "com.linkedin.android",
+                    "WhatsApp" to "com.whatsapp",
+                    "Gmail" to "com.google.android.gm"
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    presetApps.forEach { (label, pkg) ->
+                        FilterChip(
+                            selected = targetAppPackage == pkg,
+                            onClick = {
+                                targetAppPackage = pkg
+                                prefs.edit().putString("target_app_package", pkg).apply()
+                            },
+                            label = { Text(label) }
+                        )
+                    }
+                    FilterChip(
+                        selected = presetApps.none { it.second == targetAppPackage },
+                        onClick = {
+                            if (presetApps.any { it.second == targetAppPackage }) targetAppPackage = ""
+                        },
+                        label = { Text("Custom") }
+                    )
+                }
+                if (presetApps.none { it.second == targetAppPackage }) {
+                    OutlinedTextField(
+                        value = targetAppPackage,
+                        onValueChange = {
+                            targetAppPackage = it
+                            prefs.edit().putString("target_app_package", it.trim()).apply()
+                        },
+                        label = { Text("Custom App Package (e.g. com.instagram.android)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,

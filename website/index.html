@@ -148,6 +148,19 @@
         <h2>Interactive Voice-to-Action Demo</h2>
         <p class="muted">Type or speak a command, then watch the phone execute it with a pre-send confirmation gate.</p>
 
+        <div style="margin-bottom: 12px;">
+          <label class="muted" for="targetAppSelect" style="font-size: 0.82rem; display: block; margin-bottom: 4px;">
+            Connect / Choose App to Work In:
+          </label>
+          <select id="targetAppSelect" style="width:100%; background:#1d1014; border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text);">
+            <option value="linkedin">LinkedIn (Connected)</option>
+            <option value="whatsapp">WhatsApp (Connected)</option>
+            <option value="gmail">Gmail (Connected)</option>
+            <option value="custom">+ Connect Custom App (Instagram, Slack, etc.)</option>
+          </select>
+          <input id="customAppInput" type="text" placeholder="Enter app name (e.g. Instagram, Slack, X)" class="hidden" style="margin-top: 8px;" />
+        </div>
+
         <div class="preset-chips">
           <button class="chip" data-cmd="Send a LinkedIn connection request to Alex Rivera using my RiseUpp note">LinkedIn: Alex Rivera</button>
           <button class="chip" data-cmd="Send a LinkedIn connection request to Priya Sharma using my RiseUpp note">LinkedIn: Priya Sharma</button>

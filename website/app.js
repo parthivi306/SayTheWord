@@ -1,5 +1,7 @@
 // --- Simulator Elements (present on index.html) ---
 const commandInput = document.getElementById("commandInput");
+const targetAppSelect = document.getElementById("targetAppSelect");
+const customAppInput = document.getElementById("customAppInput");
 const outreachTemplateInput = document.getElementById("outreachTemplateInput");
 const autoPilotToggle = document.getElementById("autoPilotToggle");
 const micBtn = document.getElementById("micBtn");
@@ -12,6 +14,22 @@ if (outreachTemplateInput) {
     localStorage.getItem("outreach_template") || DEFAULT_OUTREACH_TEMPLATE;
   outreachTemplateInput.addEventListener("input", () => {
     localStorage.setItem("outreach_template", outreachTemplateInput.value);
+  });
+}
+
+if (targetAppSelect) {
+  targetAppSelect.value = localStorage.getItem("connected_app") || "linkedin";
+  if (customAppInput) {
+    customAppInput.value = localStorage.getItem("custom_app_name") || "";
+    customAppInput.classList.toggle("hidden", targetAppSelect.value !== "custom");
+    customAppInput.addEventListener("input", () => {
+      localStorage.setItem("custom_app_name", customAppInput.value.trim());
+    });
+  }
+  targetAppSelect.addEventListener("change", () => {
+    localStorage.setItem("connected_app", targetAppSelect.value);
+    customAppInput?.classList.toggle("hidden", targetAppSelect.value !== "custom");
+    updatePhoneMockupForCommand(commandInput?.value || "");
   });
 }
 const runBtn = document.getElementById("runBtn");
@@ -163,14 +181,28 @@ function extractTargetPerson(cmd) {
 function updatePhoneMockupForCommand(cmd) {
   if (!mockAppHeader) return;
   const lower = cmd.toLowerCase();
-  if (lower.includes("whatsapp")) {
+  const chosenApp = targetAppSelect?.value || "linkedin";
+  const isWhatsapp = lower.includes("whatsapp") || (!lower.includes("linkedin") && !lower.includes("email") && chosenApp === "whatsapp");
+  const isEmail = lower.includes("email") || lower.includes("gmail") || (!lower.includes("linkedin") && !lower.includes("whatsapp") && chosenApp === "gmail");
+  const isCustomApp = chosenApp === "custom" && !lower.includes("linkedin") && !lower.includes("whatsapp") && !lower.includes("email");
+
+  if (isCustomApp) {
+    const appName = (customAppInput?.value || "Custom App").trim();
+    const person = extractTargetPerson(cmd);
+    mockAppHeader.textContent = `${appName} • Connected`;
+    mockAvatar.textContent = person.firstName.slice(0, 2).toUpperCase();
+    mockName.textContent = person.fullName;
+    mockRole.textContent = `Active in ${appName}`;
+    mockConnectBtn.textContent = "Connect";
+    mockSendBtn.textContent = `Send via ${appName}`;
+  } else if (isWhatsapp) {
     mockAppHeader.textContent = "WhatsApp • Chat";
     mockAvatar.textContent = "SC";
     mockName.textContent = "Sarah Chen";
     mockRole.textContent = "Online";
     mockConnectBtn.textContent = "Reply";
     mockSendBtn.textContent = "Send Message";
-  } else if (lower.includes("email") || lower.includes("gmail")) {
+  } else if (isEmail) {
     mockAppHeader.textContent = "Gmail • Compose";
     mockAvatar.textContent = "JM";
     mockName.textContent = "Jordan Miles";
