@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use Cases | SayTheWord</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="navbar">
+    <div class="logo"><img src="logo.jpg" alt="SayTheWord" class="logo-img" /> SayTheWord</div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    <nav id="navLinks" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="workflows.html">Workflows</a>
+      <a href="privacy.html">24h Privacy</a>
+      <a href="faq.html">FAQs</a>
+      <a href="settings.html">Settings</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button">Explore ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="guide.html">Quick Start Guide</a>
+          <a href="use-cases.html" class="active">Use Cases</a>
+          <a href="supported-apps.html">Supported Apps</a>
+          <a href="safety.html">Safety &amp; Guardrails</a>
+          <a href="architecture.html">Tech Architecture</a>
+          <a href="api-docs.html">AI &amp; SDK Docs</a>
+          <a href="download.html">Android App Setup</a>
+          <a href="roadmap.html">Roadmap</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Everyday Productivity</div>
+      <h1>Who uses <span class="gradient-text">SayTheWord</span>?</h1>
+      <p class="subtitle">Designed for fast-moving people who want to network, reply, and follow up hands-free.</p>
+    </section>
+
+    <section class="features-grid" style="margin-bottom: 64px;">
+      <div class="card feature">
+        <span class="meta-pill">Founders &amp; Builders</span>
+        <h3>Post-Event Networking</h3>
+        <p class="muted">Right after a conference or meetup, speak a one-liner to send personalized LinkedIn invites referencing where you met.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Students &amp; Job Seekers</span>
+        <h3>Recruiter &amp; Alumni Outreach</h3>
+        <p class="muted">Open an alumni profile, say your target role, and let Gemini craft a warm, concise referral or coffee-chat note.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Busy Commuters</span>
+        <h3>Hands-Free Replies</h3>
+        <p class="muted">Send quick, natural WhatsApp or Gmail updates while walking without typing on a tiny keyboard.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Sales &amp; Partnerships</span>
+        <h3>Consistent Follow-Ups</h3>
+        <p class="muted">Queue follow-up drafts with rate-limited pacing and full human review before anything leaves your phone.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <div class="contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-line"></div>
+      <a href="mailto:parthivigupta306@gmail.com" class="contact-email">parthivigupta306@gmail.com</a>
+      <p class="contact-location">Kanpur, Uttar Pradesh, India</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-linkedin">Connect on LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <div id="captionDock" class="caption-dock hidden">
+    <div class="caption-row"><span class="caption-tag user">You</span><span id="userCaption">Listening...</span></div>
+    <div class="caption-row"><span class="caption-tag ai">AI</span><span id="aiCaption">Ask me anything or say where to go.</span></div>
+    <div class="caption-input-row"><input id="aiTextInput" type="text" placeholder="Or type a question here..." /><button id="aiTextSendBtn" class="btn btn-primary" type="button">Ask</button></div>
+  </div>
+  <button id="siteVoiceBtn" class="site-voice-pill" title="Toggle AI voice assistant">🎤 <span id="siteVoiceLabel">AI Voice: Off</span></button>
+  <script src="app.js"></script>
+</body>
+</html>

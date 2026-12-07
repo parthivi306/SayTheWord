@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features | SayTheWord</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="navbar">
+    <div class="logo"><img src="logo.jpg" alt="SayTheWord" class="logo-img" /> SayTheWord</div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    <nav id="navLinks" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html" class="active">Features</a>
+      <a href="workflows.html">Workflows</a>
+      <a href="privacy.html">24h Privacy</a>
+      <a href="faq.html">FAQs</a>
+      <a href="settings.html">Settings</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button">Explore ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="guide.html">Quick Start Guide</a>
+          <a href="use-cases.html">Use Cases</a>
+          <a href="supported-apps.html">Supported Apps</a>
+          <a href="safety.html">Safety &amp; Guardrails</a>
+          <a href="architecture.html">Tech Architecture</a>
+          <a href="api-docs.html">AI &amp; SDK Docs</a>
+          <a href="download.html">Android App Setup</a>
+          <a href="roadmap.html">Roadmap</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Architecture &amp; Capabilities</div>
+      <h1>Built for <span class="gradient-text">real mobile workflows</span></h1>
+      <p class="subtitle">Four tightly integrated layers turn natural speech into verified, human-approved UI actions.</p>
+    </section>
+
+    <section class="features-grid" style="margin-bottom: 48px;">
+      <div class="card feature">
+        <span class="meta-pill">Layer 01</span>
+        <h3>1. Hybrid UI Grounding</h3>
+        <p class="muted">Reads Android Accessibility view trees for instant, exact button targeting and falls back to Gemini Vision when apps use custom-rendered UIs.</p>
+        <ul class="step-list">
+          <li>Accessibility node matching by text &amp; ID</li>
+          <li>Screenshot vision fallback for WebViews</li>
+          <li>Self-healing screen verification checks</li>
+        </ul>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Layer 02</span>
+        <h3>2. Context-Aware Drafting</h3>
+        <p class="muted">Extracts on-screen profile details (role, company, recent post) so every LinkedIn or email draft feels genuinely personal.</p>
+        <ul class="step-list">
+          <li>Reads active screen context on demand</li>
+          <li>Zero generic copy-paste templates</li>
+          <li>Editable before any tap is executed</li>
+        </ul>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Layer 03</span>
+        <h3>3. Floating HUD &amp; Stop Gate</h3>
+        <p class="muted">A minimal overlay pill shows each live step and lets you pause or take over with a single tap.</p>
+        <ul class="step-list">
+          <li>Always-on-top status pill</li>
+          <li>Instant coroutine cancellation on Stop</li>
+          <li>Pre-send human confirmation required</li>
+        </ul>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Layer 04</span>
+        <h3>4. Deep-Link Shortcuts</h3>
+        <p class="muted">Skips unnecessary home-screen navigation by launching directly into target app screens and chats.</p>
+        <ul class="step-list">
+          <li>Direct Android intent launches</li>
+          <li>Faster execution with fewer misclicks</li>
+        </ul>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Layer 05</span>
+        <h3>5. Tone &amp; Persona Profiles</h3>
+        <p class="muted">Switch between Professional &amp; Warm, Casual, or Concise tones depending on whether you’re on LinkedIn, WhatsApp, or Gmail.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Layer 06</span>
+        <h3>6. Pluggable AI Backends</h3>
+        <p class="muted">Powered by Gemini 2.5 Flash &amp; Pro with multimodal screen-sharing vision, behind a clean `AiPlanner` interface.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <div class="contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-line"></div>
+      <a href="mailto:parthivigupta306@gmail.com" class="contact-email">parthivigupta306@gmail.com</a>
+      <p class="contact-location">Kanpur, Uttar Pradesh, India</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-linkedin">Connect on LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <div id="captionDock" class="caption-dock hidden">
+    <div class="caption-row"><span class="caption-tag user">You</span><span id="userCaption">Listening...</span></div>
+    <div class="caption-row"><span class="caption-tag ai">AI</span><span id="aiCaption">Ask me anything or say where to go.</span></div>
+    <div class="caption-input-row"><input id="aiTextInput" type="text" placeholder="Or type a question here..." /><button id="aiTextSendBtn" class="btn btn-primary" type="button">Ask</button></div>
+  </div>
+  <button id="siteVoiceBtn" class="site-voice-pill" title="Toggle AI voice assistant">🎤 <span id="siteVoiceLabel">AI Voice: Off</span></button>
+  <script src="app.js"></script>
+</body>
+</html>

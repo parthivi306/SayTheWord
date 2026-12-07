@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; SDK Docs | SayTheWord</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="navbar">
+    <div class="logo"><img src="logo.jpg" alt="SayTheWord" class="logo-img" /> SayTheWord</div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    <nav id="navLinks" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="workflows.html">Workflows</a>
+      <a href="privacy.html">24h Privacy</a>
+      <a href="faq.html">FAQs</a>
+      <a href="settings.html">Settings</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button">Explore ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="guide.html">Quick Start Guide</a>
+          <a href="use-cases.html">Use Cases</a>
+          <a href="supported-apps.html">Supported Apps</a>
+          <a href="safety.html">Safety &amp; Guardrails</a>
+          <a href="architecture.html">Tech Architecture</a>
+          <a href="api-docs.html" class="active">AI &amp; SDK Docs</a>
+          <a href="download.html">Android App Setup</a>
+          <a href="roadmap.html">Roadmap</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Developer Reference</div>
+      <h1>Pluggable <span class="gradient-text">AiPlanner Interface</span></h1>
+      <p class="subtitle">Built cleanly in Kotlin so you can link Gemini 2.5 Flash/Pro or any custom LLM provider.</p>
+    </section>
+
+    <section class="card" style="margin-bottom: 28px;">
+      <h3>Kotlin Interface (`AiPlanner.kt`)</h3>
+      <div class="code-block">interface AiPlanner {
+    suspend fun planAction(
+        userCommand: String,
+        screenContext: String? = null,
+        screenshotBase64: String? = null
+    ): Result&lt;ActionPlan&gt;
+}</div>
+    </section>
+
+    <section class="card" style="margin-bottom: 64px;">
+      <h3>Structured ActionPlan JSON Schema</h3>
+      <div class="code-block">{
+  "summary": "Open LinkedIn and send a personalized connection request to Alex",
+  "draftedMessage": "Hi Alex, great meeting you at the AI conference!",
+  "steps": [
+    { "type": "OPEN_APP", "target": "com.linkedin.android", "value": null },
+    { "type": "CLICK_TEXT", "target": "Connect", "value": null },
+    { "type": "TYPE_TEXT", "target": "Add a note", "value": "Hi Alex..." }
+  ]
+}</div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <div class="contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-line"></div>
+      <a href="mailto:parthivigupta306@gmail.com" class="contact-email">parthivigupta306@gmail.com</a>
+      <p class="contact-location">Kanpur, Uttar Pradesh, India</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-linkedin">Connect on LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <div id="captionDock" class="caption-dock hidden">
+    <div class="caption-row"><span class="caption-tag user">You</span><span id="userCaption">Listening...</span></div>
+    <div class="caption-row"><span class="caption-tag ai">AI</span><span id="aiCaption">Ask me anything or say where to go.</span></div>
+    <div class="caption-input-row"><input id="aiTextInput" type="text" placeholder="Or type a question here..." /><button id="aiTextSendBtn" class="btn btn-primary" type="button">Ask</button></div>
+  </div>
+  <button id="siteVoiceBtn" class="site-voice-pill" title="Toggle AI voice assistant">🎤 <span id="siteVoiceLabel">AI Voice: Off</span></button>
+  <script src="app.js"></script>
+</body>
+</html>

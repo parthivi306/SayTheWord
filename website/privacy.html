@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24h Privacy | SayTheWord</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="navbar">
+    <div class="logo"><img src="logo.jpg" alt="SayTheWord" class="logo-img" /> SayTheWord</div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    <nav id="navLinks" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="workflows.html">Workflows</a>
+      <a href="privacy.html" class="active">24h Privacy</a>
+      <a href="faq.html">FAQs</a>
+      <a href="settings.html">Settings</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button">Explore ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="guide.html">Quick Start Guide</a>
+          <a href="use-cases.html">Use Cases</a>
+          <a href="supported-apps.html">Supported Apps</a>
+          <a href="safety.html">Safety &amp; Guardrails</a>
+          <a href="architecture.html">Tech Architecture</a>
+          <a href="api-docs.html">AI &amp; SDK Docs</a>
+          <a href="download.html">Android App Setup</a>
+          <a href="roadmap.html">Roadmap</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Zero Long-Term Storage</div>
+      <h1>Your data vanishes <span class="gradient-text">after 24 hours</span></h1>
+      <p class="subtitle">SayTheWord is built on an ephemeral-first architecture. Nothing is permanently stored or used to build a profile on you.</p>
+    </section>
+
+    <section class="features-grid" style="margin-bottom: 64px;">
+      <div class="card feature">
+        <span class="meta-pill">0s • Capture</span>
+        <h3>On-Demand Screen Context</h3>
+        <p class="muted">Screen text is read only when you trigger a command, never continuously recorded in the background.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Guardrails</span>
+        <h3>Sensitive Screen Exclusion</h3>
+        <p class="muted">Banking apps, password inputs, and 2FA screens are automatically skipped from AI context capture.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">24h • Auto-Purge</span>
+        <h3>Automatic TTL Deletion</h3>
+        <p class="muted">Every local entry in `EphemeralStorageManager` expires at 24 hours and is permanently pruned from disk.</p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Instant Wipe</span>
+        <h3>One-Tap Manual Purge</h3>
+        <p class="muted">Delete your entire session log immediately from the top bar or Settings tab anytime.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <div class="contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-line"></div>
+      <a href="mailto:parthivigupta306@gmail.com" class="contact-email">parthivigupta306@gmail.com</a>
+      <p class="contact-location">Kanpur, Uttar Pradesh, India</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-linkedin">Connect on LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <div id="captionDock" class="caption-dock hidden">
+    <div class="caption-row"><span class="caption-tag user">You</span><span id="userCaption">Listening...</span></div>
+    <div class="caption-row"><span class="caption-tag ai">AI</span><span id="aiCaption">Ask me anything or say where to go.</span></div>
+    <div class="caption-input-row"><input id="aiTextInput" type="text" placeholder="Or type a question here..." /><button id="aiTextSendBtn" class="btn btn-primary" type="button">Ask</button></div>
+  </div>
+  <button id="siteVoiceBtn" class="site-voice-pill" title="Toggle AI voice assistant">🎤 <span id="siteVoiceLabel">AI Voice: Off</span></button>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs | SayTheWord</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="navbar">
+    <div class="logo"><img src="logo.jpg" alt="SayTheWord" class="logo-img" /> SayTheWord</div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    <nav id="navLinks" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="workflows.html">Workflows</a>
+      <a href="privacy.html">24h Privacy</a>
+      <a href="faq.html" class="active">FAQs</a>
+      <a href="settings.html">Settings</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button">Explore ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="guide.html">Quick Start Guide</a>
+          <a href="use-cases.html">Use Cases</a>
+          <a href="supported-apps.html">Supported Apps</a>
+          <a href="safety.html">Safety &amp; Guardrails</a>
+          <a href="architecture.html">Tech Architecture</a>
+          <a href="api-docs.html">AI &amp; SDK Docs</a>
+          <a href="download.html">Android App Setup</a>
+          <a href="roadmap.html">Roadmap</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Basic to High-Tech Answers</div>
+      <h1>Frequently Asked <span class="gradient-text">Questions</span></h1>
+      <p class="subtitle">Search or expand any question below to learn how SayTheWord works.</p>
+    </section>
+
+    <div class="faq-search">
+      <input id="faqSearch" type="text" placeholder="Search FAQs (e.g. privacy, LinkedIn, iOS, Gemini)..." />
+    </div>
+
+    <section class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-question" type="button">What is SayTheWord in simple terms? <span>+</span></button>
+        <div class="faq-answer">SayTheWord is an AI assistant that listens to your voice command, drafts a personalized message (like a LinkedIn invite or WhatsApp reply), asks for your confirmation, and taps/types across apps for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Is my personal data saved forever? <span>+</span></button>
+        <div class="faq-answer">No. SayTheWord uses an ephemeral 24-hour TTL storage manager (`EphemeralStorageManager`). All local transcripts, screen snippets, and drafted messages are automatically deleted after 24 hours, or instantly when you tap Purge.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Will it send messages without asking me first? <span>+</span></button>
+        <div class="faq-answer">Never by default. SayTheWord shows a pre-send confirmation card where you can edit the AI's draft, plus a floating Stop button while actions run.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Why Android first instead of iOS? <span>+</span></button>
+        <div class="faq-answer">Android provides official `AccessibilityService` and `SYSTEM_ALERT_WINDOW` APIs that allow user-authorized cross-app UI reading and automated taps. iOS restricts third-party apps from controlling other apps.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">How does Hybrid UI Grounding work technically? <span>+</span></button>
+        <div class="faq-answer">First, it inspects Android's live `AccessibilityNodeInfo` view hierarchy for fast, exact element matching. For custom Canvas/WebView UIs, it captures a screenshot and passes it to Gemini's multimodal vision API.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Can I use my own AI model or Gemini Pro? <span>+</span></button>
+        <div class="faq-answer">Yes. Both the Android app (`AiPlanner` interface) and the website Settings allow switching between Gemini 2.5 Flash, Gemini 2.5 Pro, or plugging in custom endpoints.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <div class="contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-line"></div>
+      <a href="mailto:parthivigupta306@gmail.com" class="contact-email">parthivigupta306@gmail.com</a>
+      <p class="contact-location">Kanpur, Uttar Pradesh, India</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-linkedin">Connect on LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <div id="captionDock" class="caption-dock hidden">
+    <div class="caption-row"><span class="caption-tag user">You</span><span id="userCaption">Listening...</span></div>
+    <div class="caption-row"><span class="caption-tag ai">AI</span><span id="aiCaption">Ask me anything or say where to go.</span></div>
+    <div class="caption-input-row"><input id="aiTextInput" type="text" placeholder="Or type a question here..." /><button id="aiTextSendBtn" class="btn btn-primary" type="button">Ask</button></div>
+  </div>
+  <button id="siteVoiceBtn" class="site-voice-pill" title="Toggle AI voice assistant">🎤 <span id="siteVoiceLabel">AI Voice: Off</span></button>
+  <script src="app.js"></script>
+</body>
+</html>

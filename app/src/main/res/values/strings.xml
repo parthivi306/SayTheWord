@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SayTheWord</string>
+    <string name="accessibility_service_description">Reads on-screen context and executes your confirmed taps and text input across apps.</string>
+</resources>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SayTheWord | Ephemeral AI Voice-to-Action Assistant</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="navbar">
+    <div class="logo">
+      <img src="logo.jpg" alt="SayTheWord" class="logo-img" />
+      SayTheWord
+    </div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    <nav id="navLinks" class="nav-links">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#features" class="nav-link" data-section="features">Features</a>
+      <a href="#workflows" class="nav-link" data-section="workflows">Workflows</a>
+      <a href="#privacy-section" class="nav-link" data-section="privacy-section">24h Privacy</a>
+      <a href="#faq-section" class="nav-link" data-section="faq-section">FAQs</a>
+      <a href="#settings-section" class="nav-link" data-section="settings-section">Settings</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button">Pages ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="guide.html">Quick Start Guide ↗</a>
+          <a href="use-cases.html">Use Cases ↗</a>
+          <a href="supported-apps.html">Supported Apps ↗</a>
+          <a href="safety.html">Safety &amp; Guardrails ↗</a>
+          <a href="architecture.html">Tech Architecture ↗</a>
+          <a href="api-docs.html">AI &amp; SDK Docs ↗</a>
+          <a href="download.html">Android App Setup ↗</a>
+          <a href="roadmap.html">Roadmap ↗</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div style="display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <img src="logo.jpg" alt="SayTheWord Logo" style="width: 88px; height: 88px; border-radius: 22px; border: 1px solid rgba(232,122,77,0.4); box-shadow: 0 14px 36px rgba(0,0,0,0.55);" />
+        <div style="font-size: 1.25rem; font-weight: 700; letter-spacing: 1.5px; color: var(--text);">SayTheWord</div>
+      </div>
+      <br />
+      <div class="badge">24-Hour Ephemeral Privacy • Powered by Gemini</div>
+      <h1>Speak a command.<br /><span class="gradient-text">Watch your phone do the rest.</span></h1>
+      <p class="subtitle">
+        An AI-powered voice assistant that reads on-screen context, drafts personalized messages,
+        and executes multi-step mobile workflows, with zero long-term data storage.
+      </p>
+      <div class="hero-actions">
+        <a href="#simulator" class="btn btn-primary">Try Interactive Demo</a>
+        <a href="#features" class="btn btn-secondary">Explore Features</a>
+      </div>
+    </section>
+
+    <div id="features" class="section-header">
+      <h2>Core Features</h2>
+      <p class="muted">Six intelligent layers working together for fast, reliable, and safe automation.</p>
+    </div>
+    <section class="features-grid">
+      <a href="features.html" class="card feature feature-link">
+        <span class="meta-pill">Layer 01</span>
+        <h3>1. Hybrid UI Grounding</h3>
+        <p class="muted">Reads Android Accessibility view trees for instant, exact button targeting and falls back to Gemini Vision when apps use custom-rendered UIs.</p>
+      </a>
+      <a href="features.html" class="card feature feature-link">
+        <span class="meta-pill">Layer 02</span>
+        <h3>2. Context-Aware Drafting</h3>
+        <p class="muted">Extracts on-screen profile details (role, company, recent post) so every LinkedIn or email draft feels genuinely personal.</p>
+      </a>
+      <a href="features.html" class="card feature feature-link">
+        <span class="meta-pill">Layer 03</span>
+        <h3>3. Floating HUD &amp; Stop Gate</h3>
+        <p class="muted">A minimal overlay pill shows each live step and lets you pause or take over with a single tap.</p>
+      </a>
+      <a href="features.html" class="card feature feature-link">
+        <span class="meta-pill">Layer 04</span>
+        <h3>4. Deep-Link Shortcuts</h3>
+        <p class="muted">Skips unnecessary home-screen navigation by launching directly into target app screens and chats.</p>
+      </a>
+      <a href="features.html" class="card feature feature-link">
+        <span class="meta-pill">Layer 05</span>
+        <h3>5. Tone &amp; Persona Profiles</h3>
+        <p class="muted">Switch between Professional, Casual, Concise, or Warm tones depending on whether you’re on LinkedIn, WhatsApp, or Gmail.</p>
+      </a>
+      <a href="features.html" class="card feature feature-link">
+        <span class="meta-pill">Layer 06</span>
+        <h3>6. Pluggable AI Backends</h3>
+        <p class="muted">Use Gemini 2.5 Flash/Pro with screen-sharing vision, or link your preferred AI provider.</p>
+      </a>
+    </section>
+
+    <div id="workflows" class="section-header">
+      <h2>Automated Workflows</h2>
+      <p class="muted">Multi-step voice macros designed to save hours of repetitive tapping and typing.</p>
+    </div>
+    <section class="features-grid" style="margin-bottom: 36px;">
+      <a href="workflows.html" class="card feature feature-link">
+        <span class="meta-pill">~45s Saved</span>
+        <h3>LinkedIn Personalized Connect</h3>
+        <p class="muted">Reads the profile on screen, drafts a custom 2-sentence note, and waits for your confirmation before sending.</p>
+        <ul class="step-list">
+          <li>1. Read target name, role &amp; company</li>
+          <li>2. Draft personalized invite note</li>
+          <li>3. Tap Connect → Add a note → Send</li>
+        </ul>
+      </a>
+      <a href="workflows.html" class="card feature feature-link">
+        <span class="meta-pill">~25s Saved</span>
+        <h3>WhatsApp Quick Reply</h3>
+        <p class="muted">Opens the chat, drafts a concise reply in your casual tone, and lets you approve with one tap.</p>
+        <ul class="step-list">
+          <li>1. Deep-link into recipient chat</li>
+          <li>2. Draft reply matching your tone</li>
+          <li>3. Confirm &amp; dispatch message</li>
+        </ul>
+      </a>
+      <a href="workflows.html" class="card feature feature-link">
+        <span class="meta-pill">~60s Saved</span>
+        <h3>Gmail Follow-Up</h3>
+        <p class="muted">Summarizes the thread context and drafts a crisp follow-up email ready to send.</p>
+        <ul class="step-list">
+          <li>1. Extract email thread context</li>
+          <li>2. Generate follow-up draft</li>
+          <li>3. Review &amp; send from Compose</li>
+        </ul>
+      </a>
+      <a href="workflows.html" class="card feature feature-link">
+        <span class="meta-pill">Rate-Limited</span>
+        <h3>Morning Outreach Batch</h3>
+        <p class="muted">Queues up to 5 connection requests with built-in pacing and human approval gates to keep your account safe.</p>
+        <ul class="step-list">
+          <li>1. Queue up to 5 target profiles</li>
+          <li>2. Auto-pace between actions</li>
+          <li>3. Approve each draft individually</li>
+        </ul>
+      </a>
+    </section>
+
+    <section id="simulator" class="simulator-section">
+      <div class="sim-controls card">
+        <h2>Interactive Voice-to-Action Demo</h2>
+        <p class="muted">Type or speak a command, then watch the phone execute it with a pre-send confirmation gate.</p>
+
+        <div class="preset-chips">
+          <button class="chip" data-cmd="Send a LinkedIn connection request to Alex Rivera using my RiseUpp note">LinkedIn: Alex Rivera</button>
+          <button class="chip" data-cmd="Send a LinkedIn connection request to Priya Sharma using my RiseUpp note">LinkedIn: Priya Sharma</button>
+          <button class="chip" data-cmd="Send a LinkedIn connection request to Rohan Mehta using my RiseUpp note">LinkedIn: Rohan Mehta</button>
+          <button class="chip" data-cmd="Reply to Sarah on WhatsApp saying I'll be 10 minutes late">WhatsApp Reply</button>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label class="muted" for="outreachTemplateInput" style="font-size: 0.82rem; display: block; margin-bottom: 4px;">
+            Your Personalized LinkedIn Note Template (auto-replaces <code>{first_name}</code>):
+          </label>
+          <textarea id="outreachTemplateInput" rows="3"></textarea>
+        </div>
+
+        <div class="input-row">
+          <input id="commandInput" type="text" placeholder="e.g. Send a LinkedIn request to Alex..." />
+          <button id="micBtn" class="btn btn-icon" title="Speak command">🎤</button>
+        </div>
+
+        <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.88rem; color: var(--muted); cursor: pointer;">
+          <input id="autoPilotToggle" type="checkbox" />
+          Auto-Pilot Mode (connect with Gemini &amp; send automatically without pausing)
+        </label>
+
+        <button id="runBtn" class="btn btn-primary full-width">Draft &amp; Plan Action</button>
+
+        <div id="confirmCard" class="confirm-card hidden">
+          <div class="confirm-header">Review Before Sending</div>
+          <p id="planSummary" class="muted"></p>
+          <textarea id="draftBox" rows="3"></textarea>
+          <div class="confirm-actions">
+            <button id="confirmRunBtn" class="btn btn-primary">Confirm &amp; Run</button>
+            <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div id="floatingHud" class="floating-hud hidden">
+          <span id="hudText">Running...</span>
+          <button id="hudStopBtn" class="hud-stop">Stop</button>
+        </div>
+        <div class="phone-screen" id="phoneScreen">
+          <div id="mockAppHeader" class="app-header">LinkedIn • Profile</div>
+          <div class="profile-card">
+            <div id="mockAvatar" class="avatar">AR</div>
+            <div>
+              <div id="mockName" class="profile-name">Alex Rivera</div>
+              <div id="mockRole" class="profile-role">Product Lead @ NovaAI</div>
+            </div>
+          </div>
+          <div class="phone-actions">
+            <button id="mockConnectBtn" class="mock-btn">Connect</button>
+            <button class="mock-btn secondary">Message</button>
+          </div>
+          <div id="mockNoteBox" class="mock-note hidden">
+            <div class="mock-note-label">Message Draft</div>
+            <div id="mockNoteText" class="mock-note-text"></div>
+            <button id="mockSendBtn" class="mock-btn">Send Invitation</button>
+          </div>
+          <div id="phoneStatus" class="phone-status">Ready for voice command</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="privacy-section" class="section-header">
+      <h2>24-Hour Ephemeral Privacy</h2>
+      <p class="muted">Zero long-term storage. Your commands and drafts disappear automatically.</p>
+    </div>
+    <section class="features-grid" style="margin-top: 12px;">
+      <a href="privacy.html" class="card feature feature-link">
+        <h3>24-Hour TTL Auto-Purge</h3>
+        <p class="muted">Every voice command, screen snippet, and draft is stamped with a 24-hour expiration and automatically deleted.</p>
+      </a>
+      <a href="privacy.html" class="card feature feature-link">
+        <h3>Instant Manual Wipe</h3>
+        <p class="muted">Purge all local session logs anytime with a single tap, no hidden backups or cloud retention.</p>
+      </a>
+      <a href="privacy.html" class="card feature feature-link">
+        <h3>Sensitive Screen Guardrails</h3>
+        <p class="muted">Banking apps, password fields, and 2FA screens are automatically excluded from AI context capture.</p>
+      </a>
+      <a href="privacy.html" class="card feature feature-link">
+        <h3>Zero Long-Term Profiling</h3>
+        <p class="muted">Personalization happens in-the-moment from on-screen context, never from a permanent user profile.</p>
+      </a>
+    </section>
+
+    <div id="faq-section" class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <p class="muted">Search or click any question below, from basic setup to high-tech architecture.</p>
+    </div>
+    <div class="faq-search" style="margin: 0 0 20px;">
+      <input id="faqSearch" type="text" placeholder="Search FAQs (e.g. Gemini key, privacy, LinkedIn, Android)..." />
+    </div>
+    <section class="faq-list" style="max-width: 100%; margin: 0 0 48px;">
+      <div class="faq-item open">
+        <button class="faq-question" type="button">What is a "Gemini API Key" and why do I need it? (With Example) <span>+</span></button>
+        <div class="faq-answer">
+          Think of a <strong>Gemini API Key</strong> like a free personal pass from Google that lets this app talk to Google's Gemini AI brain.
+          <br /><br />
+          <strong>Example:</strong> It looks like a short code starting with <code>AIza...</code> (for example: <code>AIzaSyD9xExampleKey12345</code>).
+          <br />• <strong>How to get it free:</strong> Visit <code>aistudio.google.com/apikey</code>, click <em>Create API Key</em>, copy it, and paste it in <strong>Settings</strong> below.
+          <br />• <strong>What is Gemini Vision?</strong> On Android, if an app button has no readable text, SayTheWord takes a temporary screenshot so Gemini can <em>see</em> the screen, tap the right button, and delete the image afterward.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">What is SayTheWord in simple terms? <span>+</span></button>
+        <div class="faq-answer">SayTheWord listens to your spoken command, drafts a personalized message (like a LinkedIn invite or WhatsApp reply), asks for your confirmation, and taps/types across apps for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Is my personal data saved forever? <span>+</span></button>
+        <div class="faq-answer">No. SayTheWord uses a 24-hour ephemeral TTL storage manager, all local transcripts, screen snippets, and drafted messages are automatically deleted after 24 hours.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">How does Hybrid UI Grounding work technically? <span>+</span></button>
+        <div class="faq-answer">It inspects Android's live Accessibility node tree for fast, exact element matching and falls back to Gemini Vision screenshots for custom Canvas or WebView UIs.</div>
+      </div>
+    </section>
+
+    <div id="settings-section" class="section-header">
+      <h2>Gemini &amp; Assistant Settings</h2>
+      <p class="muted">A Gemini API Key is your free personal pass from <code>aistudio.google.com/apikey</code> (looks like <code>AIzaSy...</code>). Saved only in your browser.</p>
+    </div>
+    <section class="card" style="margin: 0 0 64px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+        <div>
+          <label class="muted" for="geminiKeyInput">Gemini API Key (Example: AIzaSyD9x...)</label>
+          <input id="geminiKeyInput" type="password" placeholder="Paste key starting with AIza..." />
+        </div>
+        <div>
+          <label class="muted" for="aiModelSelect">AI Model / Provider</label>
+          <select id="aiModelSelect" style="width:100%; background:#1d1014; border:1px solid var(--border); border-radius:10px; padding:12px; color:var(--text);">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast &amp; Conversational)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
+            <option value="custom">Custom AI Model / Endpoint</option>
+          </select>
+          <input id="customModelInput" type="text" placeholder="e.g. gpt-4o-mini or gemini-2.5-flash-lite" class="hidden" style="margin-top: 8px;" />
+          <input id="customEndpointInput" type="text" placeholder="Optional Custom API Endpoint URL" class="hidden" style="margin-top: 8px;" />
+        </div>
+        <div>
+          <label class="muted" for="toneSelect">Default Message Tone</label>
+          <select id="toneSelect" style="width:100%; background:#1d1014; border:1px solid var(--border); border-radius:10px; padding:12px; color:var(--text);">
+            <option value="Professional & Warm">Professional &amp; Warm</option>
+            <option value="Casual">Casual</option>
+            <option value="Concise">Concise</option>
+            <option value="custom">Custom Tone...</option>
+          </select>
+          <input id="customToneInput" type="text" placeholder="Describe custom tone (e.g. Energetic creator pitch)" class="hidden" style="margin-top: 8px;" />
+        </div>
+      </div>
+      <div id="saveBanner" class="toast-banner hidden" style="margin-top: 14px;">Settings saved! Your live Gemini voice brain is ready.</div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+        <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+        <button id="clearKeyBtn" class="btn btn-secondary">Clear Key</button>
+      </div>
+    </section>
+    <div id="problem-solution" class="section-header">
+      <h2>Why SayTheWord Exists</h2>
+      <p class="muted">The gap between speaking an idea and actually getting it done across mobile apps.</p>
+    </div>
+    <section class="features-grid" style="margin: 0 0 64px;">
+      <div class="card feature">
+        <span class="meta-pill">The Problem</span>
+        <h3>Repetitive Tapping, Generic Messages &amp; Privacy Risk</h3>
+        <p class="muted">
+          Sending personalized LinkedIn connection notes, WhatsApp updates, or follow-up emails on mobile takes dozens of taps, constant app switching, and repetitive copy-pasting. Existing voice assistants only answer questions or set timers, while storing your voice history and personal messages indefinitely.
+        </p>
+      </div>
+      <div class="card feature">
+        <span class="meta-pill">Our Solution</span>
+        <h3>Voice-to-Action Outreach with 24-Hour Ephemeral Privacy</h3>
+        <p class="muted">
+          SayTheWord listens to your instruction, reads the active profile on your screen using Android Accessibility and Gemini Vision, extracts the person's first name into your personalized template, pauses for your approval (or runs in Auto-Pilot), executes the taps and typing, and deletes all session data after 24 hours.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact-footer">
+    <div class="contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-line"></div>
+      <a href="mailto:parthivigupta306@gmail.com" class="contact-email">parthivigupta306@gmail.com</a>
+      <p class="contact-location">Kanpur, Uttar Pradesh, India</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-linkedin">Connect on LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <!-- Live Captions & Text Chat Dock -->
+  <div id="captionDock" class="caption-dock hidden">
+    <div class="caption-row">
+      <span class="caption-tag user">You</span>
+      <span id="userCaption">Listening...</span>
+    </div>
+    <div class="caption-row">
+      <span class="caption-tag ai">AI</span>
+      <span id="aiCaption">Ask me anything or say where to go.</span>
+    </div>
+    <div class="caption-input-row">
+      <input id="aiTextInput" type="text" placeholder="Or type a question here..." />
+      <button id="aiTextSendBtn" class="btn btn-primary" type="button">Ask</button>
+    </div>
+  </div>
+
+  <button id="siteVoiceBtn" class="site-voice-pill" title="Toggle AI voice assistant">
+    🎤 <span id="siteVoiceLabel">AI Voice: Off</span>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
